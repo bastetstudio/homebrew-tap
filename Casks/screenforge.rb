@@ -1,7 +1,7 @@
 cask "screenforge" do
-  version "0.1.74"
-  sha256 arm:          "a8a92eca630767dc61f1c4c93c10a3472136d096a9dad703679ac74da8eee7ea",
-         x86_64_linux: "cbe5912bc3261699f0dcbb7fcab16db1ca359d11d704cf0767420e225f8543d4"
+  version "0.1.75"
+  sha256 arm:          "03d0c422b5a845004cb9215e2455af5cdb53e338f4a59dfadca07bf6379a6462",
+         x86_64_linux: "1a205c6b6d1133910c200b731554123362c8d55ae998c6221596fe45d7826678"
 
   on_macos do
     url "https://dl.screenforge.studio/v#{version}/ScreenForge-#{version}.dmg"
