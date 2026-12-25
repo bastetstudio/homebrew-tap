@@ -1,4 +1,4 @@
-cask "screenforge" do
+cask "bastet-studio" do
   version "0.1.75"
   sha256 arm:          "03d0c422b5a845004cb9215e2455af5cdb53e338f4a59dfadca07bf6379a6462",
          x86_64_linux: "1a205c6b6d1133910c200b731554123362c8d55ae998c6221596fe45d7826678"
@@ -9,6 +9,7 @@ cask "screenforge" do
     depends_on arch: :arm64
     depends_on macos: :sonoma
 
+    # The app keeps its file name so installed copies can update; macOS shows it as Bastet Studio.
     app "ScreenForge.app"
     # `sf` is also the Salesforce CLI, so the command line tool goes on the PATH as screenforge-cli.
     binary "#{appdir}/ScreenForge.app/Contents/MacOS/sf", target: "screenforge-cli"
@@ -54,7 +55,7 @@ cask "screenforge" do
           *) fail=1 glibc="" ;;
         esac
         if [ -n "$fail" ]; then
-          echo "ScreenForge needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40)${glibc:+; this system has $glibc}." >&2
+          echo "Bastet Studio needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40)${glibc:+; this system has $glibc}." >&2
         fi
 
         if [ -x /usr/bin/ldd ] && [ -f "$bin" ]; then
@@ -76,7 +77,7 @@ cask "screenforge" do
           esac
         done
         if [ -n "$missing" ]; then
-          echo "ScreenForge cannot start without" $missing >&2
+          echo "Bastet Studio cannot start without" $missing >&2
           if [ -n "$apt" ]; then printf 'On Debian or Ubuntu:\n  sudo apt install%s\n' "$apt" >&2; fi
           if [ -n "$dnf" ]; then printf 'On Fedora:\n  sudo dnf install%s\n' "$dnf" >&2; fi
           fail=1
@@ -123,13 +124,13 @@ cask "screenforge" do
       lines = []
       if old_glibc
         found = glibc ? "; this system has #{glibc}, so it will not start" : ""
-        lines << "ScreenForge needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40)#{found}."
+        lines << "Bastet Studio needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40)#{found}."
       end
       if missing.any?
         lines << if cache.empty?
-          "ScreenForge needs the desktop's GTK 3, ALSA, PipeWire and X11 libraries."
+          "Bastet Studio needs the desktop's GTK 3, ALSA, PipeWire and X11 libraries."
         else
-          "ScreenForge cannot find #{missing.keys.join(", ")}."
+          "Bastet Studio cannot find #{missing.keys.join(", ")}."
         end
         lines << "On Debian or Ubuntu:"
         lines << "  sudo apt install #{missing.values.join(" ")}"
@@ -138,12 +139,13 @@ cask "screenforge" do
     end
   end
 
+  name "Bastet Studio"
   name "ScreenForge"
-  desc "Screen recorder and timeline editor"
-  homepage "https://screenforge.studio/"
+  desc "Screen recorder and video editor"
+  homepage "https://bastet.studio/"
 
   livecheck do
-    url "https://github.com/screenforgestudio/screenforge"
+    url "https://github.com/bastetstudio/bastet-studio"
     strategy :github_latest
   end
 end
