@@ -1,10 +1,10 @@
 cask "bastet-studio" do
-  version "0.1.76"
-  sha256 arm:          "dafb925798977810ba75ed6c57915d3c0b5f2e198e460f67f4e3d7748be93671",
-         x86_64_linux: "f3881de5d590c2b9330d157c41bf47a5c848aa7e9b5359de9b657b85d5b39698"
+  version "0.1.77"
+  sha256 arm:          "c10956ccb7c99db2413e3e4b012c59fc23cbb98ba15b1b1f9635d12961663e07",
+         x86_64_linux: "74c6f82f3b81d53689f48bad09431af4f7d46ff2558440b7fba9208154fc951e"
 
   on_macos do
-    url "https://dl.screenforge.studio/v#{version}/ScreenForge-#{version}.dmg"
+    url "https://dl.screenforge.studio/v#{version}/bastet-studio-#{version}-macos-arm64.dmg"
 
     depends_on arch: :arm64
     depends_on macos: :sonoma
@@ -31,7 +31,7 @@ cask "bastet-studio" do
     ]
   end
   on_linux do
-    url "https://dl.screenforge.studio/v#{version}/ScreenForge-#{version}-linux-x86_64.tar.gz"
+    url "https://dl.screenforge.studio/v#{version}/bastet-studio-#{version}-linux-x86_64.tar.gz"
 
     depends_on arch: :x86_64
 
