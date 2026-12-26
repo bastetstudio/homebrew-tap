@@ -1,7 +1,7 @@
 cask "bastet-studio" do
-  version "0.1.75"
-  sha256 arm:          "03d0c422b5a845004cb9215e2455af5cdb53e338f4a59dfadca07bf6379a6462",
-         x86_64_linux: "1a205c6b6d1133910c200b731554123362c8d55ae998c6221596fe45d7826678"
+  version "0.1.76"
+  sha256 arm:          "dafb925798977810ba75ed6c57915d3c0b5f2e198e460f67f4e3d7748be93671",
+         x86_64_linux: "f3881de5d590c2b9330d157c41bf47a5c848aa7e9b5359de9b657b85d5b39698"
 
   on_macos do
     url "https://dl.screenforge.studio/v#{version}/ScreenForge-#{version}.dmg"
@@ -11,8 +11,9 @@ cask "bastet-studio" do
 
     # The app keeps its file name so installed copies can update; macOS shows it as Bastet Studio.
     app "ScreenForge.app"
-    # `sf` is also the Salesforce CLI, so the command line tool goes on the PATH as screenforge-cli.
-    binary "#{appdir}/ScreenForge.app/Contents/MacOS/sf", target: "screenforge-cli"
+    binary "#{appdir}/ScreenForge.app/Contents/MacOS/bs"
+    binary "#{appdir}/ScreenForge.app/Contents/MacOS/bs", target: "screenforge"
+    binary "#{appdir}/ScreenForge.app/Contents/MacOS/bs", target: "screenforge-cli"
 
     # Recordings (Application Support/dev.screenforge.ScreenForge/Recordings) and the license key
     # (Application Support/ScreenForge/license.key) are the user's, so zap leaves them.
@@ -35,7 +36,8 @@ cask "bastet-studio" do
     depends_on arch: :x86_64
 
     binary "ScreenForge/screenforge"
-    binary "ScreenForge/sf", target: "screenforge-cli"
+    binary "ScreenForge/bs"
+    binary "ScreenForge/bs", target: "screenforge-cli"
     artifact "ScreenForge/screenforge.desktop",
              target: "~/.local/share/applications/screenforge.desktop"
 
