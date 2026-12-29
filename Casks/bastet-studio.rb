@@ -1,7 +1,7 @@
 cask "bastet-studio" do
-  version "0.1.77"
-  sha256 arm:          "c10956ccb7c99db2413e3e4b012c59fc23cbb98ba15b1b1f9635d12961663e07",
-         x86_64_linux: "74c6f82f3b81d53689f48bad09431af4f7d46ff2558440b7fba9208154fc951e"
+  version "0.1.78"
+  sha256 arm:          "8a6a1a9af42c7846f1830924de6eee13e7ab841ba587196cfb1970b219a31b5e",
+         x86_64_linux: "05be4be9d45d46932dc02e46164e9d179b73179c2b5b38b9fcd5e29a7b8773fb"
 
   on_macos do
     url "https://dl.screenforge.studio/v#{version}/bastet-studio-#{version}-macos-arm64.dmg"
